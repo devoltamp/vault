@@ -1,0 +1,12 @@
+### rem.
+---
+- ~~bipolar.c -- the 8 seq. calculation~~
+- ~~range of data types~~
+- [floating.c](C:\Devv\bvm.28\#junior\sem 5\uc\seg. digits\floating.c)
+- 7 - segment display, using binary search tree
+- serial communication pdf 
+- asm codes
+- scon, pcon
+- [pca.c](https://github.com/devoltamp/microcontroller/tree/main/pca)
+- [von neumann](https://share.google/aimode/jw4R8xO1ystiRBT4H)
+- the diagrams form book 5
