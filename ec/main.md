@@ -1,0 +1,343 @@
+### maths
+---
+- linear algebra
+	- eigenvalues and eigenvectors
+	  (trace = sum, det = product)
+	- rank and consistency of $AX = B$
+	- cayley-hamilton theorem
+	- symmetric, orthogonal and diagonalizable matrices
+- calculus
+	- maxima and minima
+	- taylor series
+	- limits $(L’Hôpital)$
+	- definite integral properties
+	- mean value theorems
+	- partial derivatives
+- vector calc.
+	- gradient, divergence, curl
+	- green’s, stokes’ and gauss’ theorems
+	- line and surface integrals -- connection with em
+- differential equ.
+	- first-order (separable, linear, exact)
+	- second-order constant coefficient
+	- cauchy-euler
+- complex analysis
+	- cauchy-riemann conditions
+	- cauchy integral theorem
+	- residues and contour integrals
+	- laurent series
+- probability & statistics
+	- bayes’ theorem
+	- mean and variance
+	- joint distributions and correlation
+	- binomial, poisson, normal, uniform and exponential distributions
+- numerical methods
+	- newton-raphson (the goat)
+	- bisection
+	- trapezoidal & simpson's rules
+	- euler method
+### n/w analysis
+---
+- nodal, mesh, thevenin, norton, superpostion
+- maximum power transfer
+- dependent sources
+- transients
+	- rc, rl, rlc step & natural responses
+	- intitial and final conditions
+	- damping
+- sinusoidal steady state
+	- phasors
+	- real and reactive power
+	- power factor correction
+- resonance
+	- series & parallel
+	- Q factor & bandwidth
+- two port n/w
+	- Z, Y, h and ABCD parameters
+	- reciprocity and symmetry conditions
+	- interconnections
+- others
+	- n/w functions - poles & zeros
+	- laplace deomain ckt analysis
+	- coupled inductors and ideal transformers
+	- graph theory (tree, cut-set, incidence matrix)
+	- passive filters
+### signals & systems
+---
+- linearity, time-invariance, causality, memoryless ness
+- bibo stability - impulse response absolutely integrable or summable
+- convolution
+	- CT & DT
+	- graphical method
+	- length of the output sequence
+- fourier series
+	- coefficents
+	- symmetry properties
+	- parseval's law
+- CTFT & DTFT
+	- shift, scaling, modulation, duality, convolution theorem
+- sampling
+	- nyquist rate for products and sums of signals
+	- aliasing
+	- reconstruction
+- laplace transform
+	- ROC - & how it determines the causality & stability
+- z - transform
+	- ROC rules
+	- inverse by partial fraction
+	- stability (poles inside the unit circle)
+- DFT / FFT
+	- circular versus linear convolution
+	- number of operations (N/2 log₂N)
+- diigital filters
+	- FIR linear-phase type
+	- IIR design (bilinear transform)
+	- butterworth filters
+- random signals
+	- autocorrelation and PSD (Wiener-Khinchin)
+	- white noise through an LTI system
+	- stationarity & ergodicity
+### electronic devices
+---
+- semiconductor physics
+	- fermi level
+	- mass action law (np = nᵢ²)
+	- drift & diffusion
+	- einstein relation
+	- hall effect
+	- continuity eq.
+- PN junction
+	- built-in potential
+	- depletion width
+	- IV relationship
+	- depletion & diffusion capacitance
+	- zener & avalanche breakdown
+- BJT
+	- operating region
+	- early effect
+	- gm & $π$
+	- $fT$
+- MOS capacitor 
+	- C-V curves
+	- threshold voltage
+	- flat-band voltage
+	- accumulation
+	- depletion and inversion.
+- MOSFET
+	- I-V in triode and saturation
+	- channel-length modulation
+	- body effect
+	- small-signal model
+- Optoelectronics
+	- LED, photodiode (responsivity), solar cell, Schottky diode.
+### analog ckt
+---
+- diode ckts
+	- clippers, clampers, rectifiers (ripple factor, PIV), zener regualtion
+- biasing & small-signal analysis
+	- CE, CB, CC and CS, CG, CD configurations
+	- Rin, Rout and gain
+	- bias stability factor
+- frequncy responce
+	- miller effect
+	- low & high freq. poles
+	- gain bandwidth product
+- multistage and IC bulding blocks
+	- differential pair (CMRR, differential gain)
+	- current mirrors
+	- active loads
+	- cascode
+- feedbacks
+	- the four topologies & how each change gain, impedence & bandwidth
+	- barkhausen criterion
+- oscillators
+	- rc phase shift, wien bridge, colpitts, hartley, xtal
+- op-amps
+	- inverting, non-inverting
+	- summing & difference
+	- integrator & differentiator
+	- instrumentaioin amplifier
+	- schmitt trigger & comparators
+	- precision rectifier
+	- slew rate & offset
+- active filers
+	- sallen key
+	- filler order
+- 555 timer
+	- astable & monostable
+- power amplifiers
+	- class a, b, ab & c efficiencies (25%, 50% and 78.5% limits)
+### digital ckts
+---
+- number sys.
+	- 2's compliment ranges & overflow
+	- gray & BCD codes
+	- ieee 754 floating point
+- boolean algebra & minimization
+	- k-map with don't cares
+	- SOP & POS
+	- essential prime implicants
+- combinational ckts
+	- adders (ripple vs look ahead)
+	- mux 
+	- decoders & encoders
+	- comparators
+	- hazards
+- sequential ckts
+	- latches & flipflps with characteristics and excitation tables
+	- conversions bet'n flipflop types
+	- race around condition
+- counter & registers
+	- ripple & synchronous counters
+	- ring & johnson counters
+	- mod-N design
+	- shift registers
+- state machines
+	- mealy versus moore
+	- sequence detectors
+	- state minimization
+- timing
+	- setup & hold times
+	- max. clock freq.
+- logic families
+	- TTL & CMOS noise margin, fan out, propagation delay
+- data converters
+	- R-2R DAC, flash, SAR and dual-slope ADCs, quantization error.
+- memories
+	- sram
+	- dram
+	- rom
+	- flash
+- computer organization
+	- addressing modes
+	- ALU & datapaths
+	- pipelining
+	- & hazards
+### control sys.
+---
+- modeling
+	- block diagram reduction
+	- signal flow graphs (sfgs)
+	- mason's gain formula
+- time response
+	- first- and second-order systems
+	- ζ, ωₙ, %overshoot, peak time and settling time - bunch of parametes
+- steady state errors
+	- system types
+	- Kp, Kv, Ka
+- stability
+	- routh-hurwitz
+	- including the K-range and marginal-frequency problems
+- root locus
+	- asmptotes & centroid
+	- breakaway points
+	- imaginary axis crossing
+- freq. domain
+	- bode plots (corner fre. slopes, gain & phase margin)
+	- nyquist criterion ($Z = N + P$)
+	- polar plots
+- compensators
+	- lead, lag, laglead, P, PI, PD, PID
+- state space
+	- state-transition matrix
+	- controllability and observability
+	- converting between transfer function and state space
+### communications
+---
+- random processes
+	- autocorrelation
+	- PSG
+	- gaussian process
+	- white noise through LTI sys.
+- analog modules
+	- AM (DSB-SC, SSB, power and efficiency)
+	- envelope and coherent detection
+	- FM and PM (Carson’s rule, modulation index, Bessel functions)
+	- superheterodyne receivers and image frequency
+	- SNR in AM and FM
+- noise
+	- noise figure
+	- equ. noise temperature
+	- friis casacade formula
+- digital baseband
+	- sampling and PCM ($SNR ≈ 6.02n + 1.76 dB$)
+	- DPCM and delta modulation
+	- line codes
+	- ISI and the Nyquist criterion
+	- raised-cosine filters
+- digital modulation
+	- ASK, PSK, FSK, QPSK and QAM
+	- matched-filter receiver
+	- BER using the Q-function
+	- constellations and bandwidth efficiency
+- information theory
+	- entropy
+	- mutual information
+	- shannon capacity
+	- huffman coding
+	- basic linear block codes
+- multiple access
+	- TDMA, FDMA, CDMA and GSM basics
+### electromagnetics
+---
+- statics
+	- coulomb & gauss laws
+	- laplace & poisson eqn.
+	- biot-savart and ampère laws
+- maxwell's eqn.
+	- differential & integral forms
+	- boundry conditions
+	- poynting theorem
+- plane waves
+	- lossless & lossy media
+	- skin depth
+	- intrinsic impedence & loss tangent
+	- phase & group velocity
+- polarizatio
+	- linear
+	- circular
+	- elliptical
+	- & axial ratio
+- reflection & refraction
+	- normal and oblique incidence, brewster angle, critical angle
+- transmission lines
+	- input impedance
+	- reflection coefficient and VSWR
+	- quarter-wave transformer
+	- stub matching
+	- smith chart
+- waveguides
+	- TE & TM modes
+	- cutoff freq.
+	- dominant $TE₁₀$ mode
+	- guide wavelength
+	- cavity resonators
+- antennas
+	- hertzian and half-wave dipole
+	- directivity and gain
+	- effective aperture
+	- friis link equation
+	- array factor
+- optical fibre
+	- numerical aperture, acceptance angle, V-number, modes
+### general aptitude
+---
+- verbal
+	- grammar
+	- sentence completion
+	- analogies
+	- para-jumbles
+	- reading comprehension
+- numerical
+	- percentages, ratios, time and work, speed and distance
+	- permutation and combination, basic probability
+	- number series
+	- mensuration
+	- data interpretation
+- reasoning
+	- logical deduction
+	- seating arrangements
+	- venn diagrams
+	- paper folding
+	- cubes
+	- pattern recognition

@@ -1,0 +1,3 @@
+[submodule "ec/communication"]
+	path = ec/communication
+	url = https://github.com/devoltamp/communication
