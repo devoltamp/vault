@@ -57,3 +57,65 @@ $\text{S} = X \oplus Y \oplus 1 = \overline{X \oplus Y}$
 as such, $$\text{S} = (X \oplus Y) \oplus 1 = \overline{X \oplus Y}$$
 adding $1$ via the $C_{in}$ performs the 2's compliment aka $\boxed {subtraction}$
 <hr style="margin: 20px 0;">
+weighted -- registor DAC
+
+```tikz
+\usepackage{circuitikz}
+\begin{document}
+
+\begin{circuitikz}[american]
+    % Op-amp placed first to anchor the summing line cleanly
+    \draw (6.5, -0.5) node[op amp] (opamp) {};
+
+    % Summing junction & bottom rail aligned to opamp.-
+    \draw (opamp.-) -- ++(-0.6, 0) coordinate (sum)
+        to[short, *-*] ++(-1.0, 0) coordinate (b0)
+        to[short, -*] ++(-1.4, 0) coordinate (b1)
+        to[short, -*] ++(-1.4, 0) coordinate (b2)
+        -- ++(-1.4, 0) coordinate (b3);
+
+    % Top V_REF rail (3 units above summing rail)
+    \draw (b3) ++(-1.2, 3) node[left] {$V_{REF} = 2\,\mathrm{V}$}
+        to[short, o-*] ++(1.2, 0) coordinate (t3)
+        to[short, -*] ++(1.4, 0) coordinate (t2)
+        to[short, -*] ++(1.4, 0) coordinate (t1)
+        -- ++(1.4, 0) coordinate (t0);
+
+    % Four weighted resistor and switch branches
+    \draw (b3) to[nos, l=$b_3$] ++(0, 1.4) to[R, l=$R$] (t3);
+    \draw (b2) to[nos, l=$b_2$] ++(0, 1.4) to[R, l=$2R$] (t2);
+    \draw (b1) to[nos, l=$b_1$] ++(0, 1.4) to[R, l=$4R$] (t1);
+    \draw (b0) to[nos, l=$b_0$] ++(0, 1.4) to[R, l=$8R$] (t0);
+
+    % Non-inverting input & ground
+    \draw (opamp.+) -- ++(-0.4, 0) -- ++(0, -0.6) node[ground] {};
+
+    % Output & feedback resistor
+    \draw (opamp.out) -- ++(0.4, 0) coordinate (out)
+        to[short, *-o] ++(0.6, 0) node[right] {$V_O$};
+    \draw (sum) -- ++(0, 1.5) coordinate (fb)
+        to[R, l=$R$] (out |- fb) -- (out);
+\end{circuitikz}
+
+\end{document}
+```
+4 bit weighted reg. DAC
+$V_{ref} = 2V$
+feedback reg. -- $R_f = R$
+
+bit changes `1110` $\to$ `1101` 
+$b_1$ ($1 \to 0$) and bit $b_0$ ($0 \to 1$) -- net change of $1$ LSB step
+in binary 01 $\to$ 10 -- in decimal 1 $\to$ 2
+$$V_o = -V_{\text{REF}} \cdot R_f \left(\frac{b_3}{R} + \frac{b_2}{2R} + \frac{b_1}{4R} + \frac{b_0}{8R}\right)$$
+when $R_f = R$, it get's cancelled out
+$$V_o = -V_{\text{REF}} \left(b_3 + \frac{b_2}{2} + \frac{b_1}{4} + \frac{b_0}{8}\right)$$
+& since $R_f = R$
+$$\Delta V_o = \frac{V_{\text{REF}}}{8} = \frac{2\text{ V}}{8} = 0.25\text{ V} = \boxed {250\text{ mV}}$$
+$$OR$$
+At `1110` ($14_{10}$): $V_o = -2\left(1 + 0.5 + 0.25 + 0\right) = -3.50\text{ V}$
+At `1101` ($13_{10}$): $V_o = -2\left(1 + 0.5 + 0 + 0.125\right) = -3.25\text{ V}$
+    
+Magnitude of change: $\vert{}\Delta V_o\vert{} = \vert{}-3.25 - (-3.50)\vert{} = 0.25\text{ V} = \boxed{\mathbf{250\text{ mV}}}$
+
+> if $R_f = R/2 \implies \Delta V_o = \frac{V_{ref}}{16}$
+---
