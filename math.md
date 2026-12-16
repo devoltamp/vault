@@ -27,3 +27,27 @@ as $x \to -\infty$, $f(x) \to -\infty$ -- no global minimum
 - For $x[n] = \alpha \delta[n]$: 
 		- $X(z) = \alpha$, which has no poles or zeros in the finite $z$-plane, so its ROC is the entire $z$-plane.
 <hr style="margin: 20px 0;">
+[cauchy -- euler](https://en.wikipedia.org/wiki/Cauchy%E2%80%93Euler_equation)
+aka diff. equations
+kinda goat
+
+$t^2 y''(t) - 2t y'(t) + 2y(t) = 0$ 
+$y'(0) = 1$
+$y'(1) = -1$
+
+take,
+$y''(t) = m(m - 1)$
+$y'(t) = m$
+$y(t) = 1$
+
+- $y(t) = t^m$
+- $m(m-1) - 2m + 2 = 0 \implies m^2 - 3m + 2 = 0 \implies (m-1)(m-2) = 0$
+- $\therefore m = 1, 2$
+- general eq'n,$$y(t) = C_1 t + C_2 t^2$$ $$y'(t) = C_1 + 2C_2 t$$
+- find $C_1$ &  $C_2$
+- $y'(0) = 1$ $\implies \boxed{C_1 = 1}$
+- $y'(1) = -1$: $1 + 2C_2 = -1 \implies \boxed{C_2 = -1}$
+- $y(t) = t - t^2$ on $[0, 1]$
+- maximum occurs at $$y'(t) = 1 - 2t = 0 \implies t = 0.5$$
+- putting it back$$y(0.5) = 0.5 - 0.25 = \boxed{0.25}$$
+---
