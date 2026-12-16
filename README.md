@@ -10,7 +10,7 @@
 <path d="M50 12v16M64 12v16M78 12v16M92 12v16" stroke="#2b2f36" stroke-width="6"/>
 <rect x="140" y="8" width="16" height="24" rx="3" fill="#c5cad1"/><circle cx="118" cy="20" r="4" fill="#FF2D2D"/></svg>
 
-install [obsidian](https://obsidian.md/download)  
+install - [obsidian](https://obsidian.md/download)  
 main folder - [bvm](https://drive.google.com/drive/folders/1cShc9mmI5app-UBtL9bzBikMdHoP6h_O)
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40">
 <defs><filter id="g" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="6"/></filter></defs>
