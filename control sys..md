@@ -112,3 +112,95 @@ $\dagger$ angle condition
 	- $\angle G(-1 + j1) = -90\degree \ne 180\degree$
 	- $\boxed{\text{for no positive value of K}}$
 <hr style="margin: 20px 0;">
+stability
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+
+\begin{tikzpicture}[thick, >=stealth, font=\large]
+    % Input arrow and label
+    \draw[->] (-2.2, 0) -- (-0.55, 0);
+    \node[below] at (-1.45, -0.05) {$R(s)$};
+
+    % Summing junction
+    \draw (0, 0) circle (0.55);
+    \draw (-0.389, 0.389) -- (0.389, -0.389);
+    \draw (-0.389, -0.389) -- (0.389, 0.389);
+    \node at (-0.3, 0) {$+$};
+    \node at (0, -0.32) {$-$};
+
+    % Arrow to M(s)
+    \draw[->] (0.55, 0) -- (1.2, 0);
+
+    % Block M(s)
+    \draw (1.2, -0.5) rectangle (2.6, 0.5);
+    \node at (1.9, 0) {$M(s)$};
+
+    % Arrow to G(s)
+    \draw[->] (2.6, 0) -- (3.3, 0);
+
+    % Block G(s)
+    \draw (3.3, -0.5) rectangle (4.7, 0.5);
+    \node at (4.0, 0) {$G(s)$};
+
+    % Output arrow and label
+    \draw[->] (4.7, 0) -- (6.3, 0);
+    \node[below] at (5.85, -0.05) {$Y(s)$};
+
+    % Unity negative feedback loop with mid-segment arrows
+    \draw[->] (5.3, 0) -- (5.3, -0.8);
+    \draw (5.3, -0.8) -- (5.3, -1.5);
+    \draw[->] (5.3, -1.5) -- (2.6, -1.5);
+    \draw (2.6, -1.5) -- (0, -1.5);
+    \draw[->] (0, -1.5) -- (0, -0.55);
+\end{tikzpicture}
+
+\end{document}
+
+```
+
+$G(s) = \frac{1}{10s^2}$
+$H(s) = 1$
+$M(s) \to$ controller
+
+$\to 1$
+$M(s) = \frac{K_I}{s}$ ($K_I > 0$)
+char. eq'n 
+$$1 + G(s)\cdot H(s)\cdot M(s) = 0$$
+$$1 + \frac{K_I}{10s^3} = 0$$$$10s^3 + K_I = 0$$
+the $s^2$ coefficient is $0$, 
+by routh–hurwitz there are always poles in the right-half plane / imaginary axis for any $K_I > 0 \implies \boxed{\text{unstable}}$ -- true
+
+$\to 2$
+$M(s) = K_P + sK_D$
+char. eq'n
+$$10s^2 + K_D s + K_P = 0$$
+forall, $10, K_D, K_P > 0$
+$\boxed{stable}$ for any postive value of $K_P \ \& \ K_D$
+<hr style="margin: 20px 0;">
+RH method
+$p(s) = s^5 + 7s^4 + 3s^3 - 33s^2 + 2s - 40$
+
+| $s^5$ |                   $1$                    |      $3$       |  $2$  | $0$ |
+| :---: | :--------------------------------------: | :------------: | :---: | :-: |
+| $s^4$ |                   $7$                    |     $-33$      | $-40$ | $0$ |
+| $s^3$ | $\frac{7*3 - (-33*1)}{7} = \frac{54}{7}$ | $\frac{54}{7}$ |  $0$  | $0$ |
+| $s^3$ |                   $1$                    |      $1$       |  $0$  | $0$ |
+| $s^2$ |                  $-40$                   |     $-40$      |  $0$  | $0$ |
+| $s^2$ |                   $-1$                   |      $-1$      |  $0$  | $0$ |
+| $s^1$ |                   $-2$                   |      $0$       |  $0$  | $0$ |
+| $s^0$ |                   $-1$                   |      $0$       |  $0$  | $0$ |
+auxiliary polynomial $A(s)$ from the row immediately above the row of zeros (the $s^2$ row)
+$$A(s) = -s^2 - 1 = 0$$
+$$s^2 + 1 = 0 \implies s = \pm j$$
+$s = +j$ and $s = -j$ -- $\boxed{I = 2}$ 
+$$\frac{dA(s)}{ds} = -2s$$
+only $1$ sign change -- $\boxed{R = 1}$
+degree of the polynomial is $5$
+the total number of roots is $L + I + R = 5$
+$$L = 5 - I - R = 5 - 2 - 1 = 2$$
+$$\boxed{L = 2}$$
+factorized $p(s)$
+-- [last part](https://gemini.google.com/app/4a99834b7fa69671) is done totally random by taking $s = 2$ & other things
+$$p(s) = (s - j)(s + j)(s - 2)(s + 4)(s + 5)$$
