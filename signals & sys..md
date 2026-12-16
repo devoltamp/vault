@@ -46,4 +46,21 @@
 	  - using triangle inequality for integrals$$|F(\omega)| = \left|\int_{-\infty}^{\infty} f(t)e^{-j\omega t}\,dt\right| \le \int_{-\infty}^{\infty} |f(t)|\,|e^{-j\omega t}|\,dt = \int_{-\infty}^{\infty} |f(t)|\,dt$$
 	  - here, $\vert{}e^{-j\omega t}\vert{} = 1$, rest is just taking mods & finding out the ans.
 <hr style="margin: 20px 0;">
-~ 
+#rem 
+~ sampling theorem
+$f(t)$ 
+bandlimited to $[-\omega_c, \omega_c]$
+sampled by $p(t) = \sum_{n=-\infty}^{\infty} \delta(t - \tau - nT_s)$
+passed through ideal LPF
+
+$y(t) = f(t) \cdot p(t)$
+$t - \tau - nT_s = 0 \implies t = nT_s +\tau$ 
+$$y(t) = \sum_{n=-\infty}^{\infty} f(nT_s + \tau)\delta(t - \tau - nT_s)$$
+shifting time by $\tau$ gives a standard uniform impulse train sampling shifted by $\tau$
+$$\omega_s = \frac{2\pi}{T_s} > 2\omega_c$$
+$$f_s > 2f_c$$
+$\omega_c \to \text{cutoff}$
+$T_s \to \text{passband gain}$
+spectral replicas do not overlap, and recovering from the shifted impulse train yields $f(t - \tau)$.
+$$\boxed{f(t - \tau) \implies T_s < \pi/\omega_c}$$
+<hr style="margin: 20px 0;">
