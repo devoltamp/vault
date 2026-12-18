@@ -1,5 +1,6 @@
 https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/my-profile
 
+> HFT -- programm the board so that i can use it do the computation take this as a project -- insread of making something really simillar
 ### companies
 ---
 - sls -- annd
