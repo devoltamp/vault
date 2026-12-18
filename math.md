@@ -51,3 +51,101 @@ $y(t) = 1$
 - maximum occurs at $$y'(t) = 1 - 2t = 0 \implies t = 0.5$$
 - putting it back$$y(0.5) = 0.5 - 0.25 = \boxed{0.25}$$
 ---
+>random processes / stationarity
+
+$$f(t) = \sum_{n=1}^{N} a_n \, p(t - nT)$$
+where,
+$$p(t) = \begin{cases} 1, & 0 \le t \le 0.5T \\ 0, & \text{otherwise} \end{cases}$$
+$p(t - nT) \to$ it's the same thing, just shifted $\to$ $[nT,\, (n + 0.5)T]$
+$$\boxed{E[a_n] = 0}$$
+$$\qquad \operatorname{Var}(a_n) = E[a_n^2] - (E[a_n])^2 = 1 \implies \boxed{E[a_n^2] = 1}$$
+$\to 1$
+$$E[f(t)] = E\!\left[\sum_{n=1}^{N} a_n p(t - nT)\right]$$
+$$ = \sum_{n=1}^{N} E[a_n]\, p(t - nT) $$
+$$\text{but, }E[a_n] = 0$$
+$$= \sum_{n=1}^{N} 0 \cdot p(t - nT) = 0$$
+that's why the first sentence is $\boxed{true}$
+
+$\to 2$
+wide - sense stationary (WSS)
+$$R_f(t, t+\tau) = E\big[f(t)\, f(t+\tau)\big]$$
+it's already given in the que.
+$$= E\!\left[\sum_{n=1}^{N}\sum_{m=1}^{N} a_n a_m \, p(t - nT)\, p(t + \tau - mT)\right]$$
+$\text{n \& m}$ are diff. $\to E$ given inside 
+$$\sum_{n=1}^{N}\sum_{m=1}^{N} E[a_n a_m]\, p(t - nT)\, p(t + \tau - mT)$$
+
+Now use the properties of $a_n$:
+- If $n \neq m$ (pairwise independence): $E[a_n a_m] = E[a_n]E[a_m] = 0 \cdot 0 = 0$.
+- If $n = m$: $E[a_n^2] = \operatorname{Var}(a_n) + (E[a_n])^2 = 1 + 0 = 1$.
+
+that's why the second sentence is $\boxed{false}$
+<hr style="margin: 20px 0;">
+>intrinsic resistivity
+
+concentration -- $n_i = 2.5 \times 10^{16}\text{ m}^{-3}$
+mobilities of $e^-$ & $holes$
+$\mu_n = 0.15\text{ m}^2/\text{V}\cdot\text{s}$
+$\mu_p = 0.05\text{ m}^2/\text{V}\cdot\text{s}$
+$e = 1.6 \times 10^{-19}\text{ C}$
+
+$$\boxed{\sigma_i = e n_i (\mu_n + \mu_p)}$$
+$$ = (1.6 \times 10^{-19})(2.5 \times 10^{16})(0.15 + 0.05) = 4 \times 10^{-3} \times 0.20 = 0.8 \times 10^{-3}\text{ S/m}$$
+$$\rho_i = \frac{1}{\sigma_i} = \frac{1}{0.8 \times 10^{-3}\,\Omega\cdot\text{m}} = 1250\,\Omega\cdot\text{m} = \boxed{1.25\text{ k}\Omega\cdot\text{m}}$$
+note; unit matters the most -- even with the wrong one, the answer would be wrong
+<hr style="margin: 20px 0;">
+>einstein relation
+
+mobility $\mu_n = 0.38\text{ m}^2/\text{V}\cdot\text{s} \to$ $T = 300\text{ K}$
+boltzmann's constant $k_B = 1.38 \times 10^{-23}\text{ J/K}$
+$e = 1.6 \times 10^{-19}\text{ C}$
+electron diffusivity -- $D_n = \ ?$
+
+the relation
+$$V_T = \frac{k_B T}{e} = \frac{1.38 \times 10^{-23} \times 300}{1.6 \times 10^{-19}} \approx 0.025875\text{ V}$$
+$$D_n = \mu_n V_T = 0.38 \times 0.025875 \approx 0.00983\text{ m}^2/\text{s} = 98.3\text{ cm}^2/\text{s} \quad $$
+$$9.83\text{ cm}^2/\text{s}; \text{ in } \text{cm}^2/\text{s} \text{ rounded to nearest integer: } \boxed{98}$$
+<hr style="margin: 20px 0;">
+>definite integral bounds
+
+$f(x) \to$ not $-ve$ & continuous
+bounded $[2, 8]$
+minimum $m$ and maximum $M$
+
+Interval length is $\Delta x = 8 - 2 = 6$
+$$6m \le \int_{2}^{8} f(x)\,dx \le 6M$$
+since $m \ge 0$ and $M \ge m \ge 0$
+Lower bound $\beta \le 6m$ is guaranteed for $\boxed{\beta = 5m}$ (since $5m \le 6m$)
+Upper bound $\alpha \ge 6M$ is guaranteed for $\boxed{\alpha = 7M}$ (since $7M \ge 6M$)
+<hr style="margin: 20px 0;">
+>cauchy's theorem
+
+counter-clockwise contour integral on unit circle $C$
+$|z| = 1$
+
+If $g(z)$ is analytic inside & on, then
+$$\boxed{\oint_C g(z)\,dz = 0}$$
+additional
+$e^z$ and $\cos z$ are entire functions are analytic everywhere
+$$\oint_C e^z\,dz = 0$$
+$$\oint_C \cos z\,dz = 0$$
+$z^n$ -- $n$ even integer, positive or negative $\to$ analytic & residue...
+$$\oint_C z^n\,dz = 0$$
+$\sec z = \frac{1}{\cos z}$ has poles at $z = \pm \frac{\pi}{2} \approx \pm 1.57$, which lie outside $|z| = 1$! Hence $\sec z$ is analytic inside and on $|z|=1$
+$$\oint_C \sec z\,dz = 0$$
+<hr style="margin: 20px 0;">
+>information theory / entropy
+
+random var. $X$
+$\{-1, 0, 1\}$ -- with probabilities
+$P(X=-1) = P(X=1) = \alpha$
+$P(X=0) = 1 - 2\alpha$
+$0 < \alpha < 0.5$
+
+entropy formula
+$$g(\alpha) = -2\alpha \log_2 \alpha - (1 - 2\alpha)\log_2(1 - 2\alpha)$$
+max. entropy occurs when all three outcomes are equal
+$2\alpha = 1 - 2\alpha \implies 4\alpha = 1 \implies \boxed{\alpha = 0.25}$
+$$g(0.25) = \log_2 3 \approx 1.585\text{ bits}$$
+& $g(\alpha)$ is concave -- it'll decreases away from $0.25$ to $0.5$
+$$g(0.25) > g(0.3) > g(0.4)$$
+<hr style="margin: 20px 0;">
