@@ -64,3 +64,17 @@ $T_s \to \text{passband gain}$
 spectral replicas do not overlap, and recovering from the shifted impulse train yields $f(t - \tau)$.
 $$\boxed{f(t - \tau) \implies T_s < \pi/\omega_c}$$
 <hr style="margin: 20px 0;">
+>fourier series scaling
+
+$f(t)\to$ periodic
+$T_0\to$ fundamental per.
+$y(t) = f(\alpha t)$
+$\alpha > 1$
+fourier series expansion of $f(t)$ & $y(t)$ is not that important
+
+$f(t) \implies f(\alpha t)$
+time scaling $f(\alpha t)$ compresses period to $$T_y = \frac{T_0}{\alpha}$$
+while Fourier series coefficients remain unchanged
+$$d_k = c_k$$
+-- for all $k$
+<hr style="margin: 20px 0;">

@@ -228,3 +228,113 @@ o/p eq'n, $F = \bar{X}YZ + X\bar{Y}Z + XY\bar{Z} + XYZ$
 |  3  | Right horizontal pair | $m_7, m_6$ |    $Z$ ($1 \to 0$)    |    $X=1,\; Y=1$    |     $XY$     |
 each colored loop eliminates **one variable** to produce a 2-literal product term leading to the answer
 <hr style="margin: 20px 0;">
+ac steady - state
+
+```tikz
+\usepackage{circuitikz}
+\begin{document}
+\begin{circuitikz}[american, thick, scale=1, transform shape]
+\ctikzset{bipoles/length=0.9cm}
+
+% Source
+\draw (0,0) to[sV] (0,3);
+\node at (0.4,2.15) {$+$};
+\node at (0.4,0.85) {$-$};
+\node[left] at (-0.45,1.5) {$v_s(t)$};
+
+% Input wires
+\draw (0,3) -- (1.3,3);
+\draw (0,0) -- (1.3,0);
+
+% LTI block
+\draw (1.3,-0.5) rectangle (4,3.5);
+\node[align=center] at (2.65,1.5) {Linear\\Time\\Invariant\\Circuit};
+
+% M1 in parallel
+\node[draw, circle, minimum size=1cm] (M1) at (4.9,1.5) {$M_1$};
+\draw (4,3) to[short, -*] (4.9,3) -- (M1.north);
+\draw (4,0) to[short, -*] (4.9,0) -- (M1.south);
+\node at (5.3,2.3) {$+$};
+\node at (5.3,0.7) {$-$};
+
+% M2 in series
+\node[draw, circle, minimum size=1cm] (M2) at (6.4,3) {$M_2$};
+\draw (4.9,3) -- (M2.west);
+\draw (M2.east) -- (8.3,3);
+
+% R, C, L branch
+\draw (8.3,3)
+  to[R, l=$5\,\Omega$] (8.3,2)
+  to[vC, l=$C$] (8.3,1)
+  to[L, l=$1\,\mathrm{H}$] (8.3,0)
+  -- (4.9,0);
+\end{circuitikz}
+\end{document}
+```
+
+$v_s(t) = 100\cos(200t)$ 
+$\omega = 200\text{ rad/s}$
+$V_{s,\text{rms}} = \frac{100}{\sqrt{2}}\text{ V}$
+$M_1 = 25\text{ V}$ -- volt meter
+$M_2 = 5\text{ A}$ -- ameter
+inductor $1\text{ H}$
+
+$$\omega L = 200 \times 1 = 200\,\Omega$$
+$$X_C = \frac{1}{\omega C} = \frac{1}{200C}$$
+$$V = IR \implies R = V/I$$
+$$\frac{25}{5} = 5\,\Omega$$
+$$X_L = X_c$$
+$$\frac{1}{200C} = 200 \implies \boxed{C = 25 \ \mu F}$$
+<hr style="margin: 20px 0;">
+$2$ port z -- parameters
+
+```tikz
+\usepackage{circuitikz}
+\begin{document}
+\begin{circuitikz}[american, line width=1pt, scale=1, transform shape]
+  % Top branch: three series resistors
+  \draw (0,3) to[R, l_=$2\,\Omega$, *-*] (3,3)
+              to[R, l_=$2\,\Omega$, -*] (7,3)
+              to[R, l_=$2\,\Omega$, -*] (10,3);
+
+  % Shunt resistors
+  \draw (3,3) to[R, l=$2\,\Omega$, -*] (3,0);
+  \draw (7,3) to[R, l=$2\,\Omega$, -*] (7,0);
+
+  % Bottom rail
+  \draw (0,0) to[short, *-*] (10,0);
+
+  % Currents
+  \draw[-latex] (0.2,3.25) -- node[above] {$I_1$} (1.15,3.25);
+  \draw[-latex] (9.8,3.25) -- node[above] {$I_2$} (8.85,3.25);
+
+  % V1
+  \node at (0,1.5) {$V_1$};
+  \node at (0.3,2) {$+$};
+  \node at (0.3,1) {$-$};
+  \draw[-latex] (0,1.9) -- (0,2.8);
+  \draw[-latex] (0,1.1) -- (0,0.2);
+
+  % V2
+  \node at (10,1.5) {$V_2$};
+  \node at (9.7,2) {$+$};
+  \node at (9.7,1) {$-$};
+  \draw[-latex] (10,1.9) -- (10,2.8);
+  \draw[-latex] (10,1.1) -- (10,0.2);
+\end{circuitikz}
+\end{document}
+```
+
+$$Z_{11} = \left.\frac{V_1}{I_1}\right|_{I_2=0}, \quad Z_{12} = \left.\frac{V_1}{I_2}\right|_{I_1=0}, \quad Z_{21} = \left.\frac{V_2}{I_1}\right|_{I_2=0}, \quad Z_{22} = \left.\frac{V_2}{I_2}\right|_{I_1=0}$$
+
+ by taking the current conditions, from the eq'n
+$$Z_{11} = Z_{22} = \frac{10}{3}\,\Omega$$
+$$Z_{12} = Z_{21} = \frac{2}{3}\,\Omega$$
+$I_2$ splits into $2\Omega$ & the $4\Omega$
+$$I_{\text{BA}} = I_2 \cdot \frac{2\ \Omega}{2\ \Omega + 4\ \Omega} = \frac{2}{6} I_2 = \frac{1}{3} I_2$$
+node A, voltages
+$$V_A = I_{\text{BA}} \times 2\ \Omega = \frac{1}{3} I_2 \times 2\ \Omega = \frac{2}{3} I_2$$
+because $I_1 = 0$, there is **no voltage drop** across the left-most $2\ \Omega$ resistor. Therefore, $V_1 = V_A$
+$$V_1 = \frac{2}{3} I_2 \implies Z_{12} = \left.\frac{V_1}{I_2}\right\vert{}_{I_1 = 0} = \boxed{\frac{2}{3}\ \Omega }$$
+$$\mathbf{Z} = \begin{bmatrix} Z_{11} & Z_{12} \\ Z_{21} & Z_{22} \end{bmatrix} = \begin{bmatrix} \dfrac{10}{3}\ \Omega & \dfrac{2}{3}\ \Omega \\ \dfrac{2}{3}\ \Omega & \dfrac{10}{3}\ \Omega \end{bmatrix}$$
+<hr style="margin: 20px 0;">
