@@ -204,3 +204,114 @@ $$\boxed{L = 2}$$
 factorized $p(s)$
 -- [last part](https://gemini.google.com/app/4a99834b7fa69671) is done totally random by taking $s = 2$ & other things
 $$p(s) = (s - j)(s + j)(s - 2)(s + 4)(s + 5)$$
+<hr style="margin: 20px 0;">
+>state space stability
+
+$$\dot{\mathbf{x}}(t) = \begin{bmatrix} 2 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 0 \end{bmatrix}\mathbf{x}(t) + \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}u(t)$$
+eigenvalues;
+$\lambda_1 = +2$ (unstable)
+$\lambda_2 = -2$ (stable)
+$\lambda_3 = 0$ (integrator / marginally stable).
+
+because $\lambda_1 = +2 > 0$ and $\lambda_3 = 0$, there exist bounded inputs $u(t)$ that drive state trajectories to become unbounded
+& for $u(t) = 0$ with non-zero initial state $x_1(0) \neq 0$, $x_1(t)$ grows exponentially
+
+$\boxed{ans}$
+there exists a bounded input such that the signal $x_1(t)$, $x_2(t)$, and $x_3(t)$ are unbounded
+&
+there exists a bounded input such that atleast one of the signals $x_1(t)$, $x_2(t)$ and $x_3(t)$ is unbounded
+bounded i/p $\iff$ $x_{1, \ 2, \ 3}$ being unbounded
+<hr style="margin: 20px 0;">
+>sfg
+
+```tikz
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[line width=1pt, >={Latex[length=2.5mm]}]
+
+  % ---------- Summing junctions ----------
+  \draw (0,0) circle (0.75);
+  \draw (-0.53,-0.53) -- (0.53,0.53);
+  \draw (-0.53, 0.53) -- (0.53,-0.53);
+  \node[font=\small] at (-0.42,0.02) {$+$};
+  \node[font=\small] at (0,-0.42)    {$-$};
+
+  \draw (6.9,0) circle (0.75);
+  \draw (6.37,-0.53) -- (7.43,0.53);
+  \draw (6.37, 0.53) -- (7.43,-0.53);
+  \node[font=\small] at (6.9,0.42)  {$+$};
+  \node[font=\small] at (6.48,0.02) {$+$};
+
+  % ---------- Blocks ----------
+  \draw (2.35,-0.6) rectangle (3.85,0.6);
+  \node at (3.1,0) {$G_1$};
+  \draw (3.39,1.4) rectangle (4.89,2.6);
+  \node at (4.14,2) {$G_2$};
+
+  % ---------- Input ----------
+  \draw[->] (-2.5,0) -- (-0.75,0);
+  \node at (-2.1,-0.55) {$R(s)$};
+
+  % ---------- Forward path through G1 ----------
+  \draw (0.75,0) -- (1.5,0);
+  \draw[->] (1.5,0) -- (2.35,0);
+  \draw[->] (3.85,0) -- (6.15,0);
+
+  % ---------- Upper path through G2 ----------
+  \draw (1.5,0) -- (1.5,2) -- (3.39,2);
+  \draw[->] (1.5,0.5) -- (1.5,1.0);
+  \draw[->] (3.2,2) -- (3.39,2);
+  \draw (4.89,2) -- (6.9,2);
+  \draw[->] (5.6,2) -- (5.9,2);
+  \draw[->] (6.9,2) -- (6.9,0.75);
+
+  % ---------- Output ----------
+  \draw[->] (7.65,0) -- (9.3,0);
+  \node at (9.0,-0.55) {$Y(s)$};
+
+  % ---------- Feedback path ----------
+  \draw (5.0,0) -- (5.0,-1.6) -- (0,-1.6);
+  \draw[->] (0,-1.6) -- (0,-0.75);
+  \draw[->] (5.0,0) -- (5.0,-0.8);
+  \draw[->] (2.7,-1.6) -- (2.3,-1.6);
+
+\end{tikzpicture}
+\end{document}
+```
+
+
+```tikz
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line width=1pt,
+  mid arrow/.style={postaction={decorate, decoration={markings,
+      mark=at position 0.5 with {\arrow{Latex[length=2.8mm]}}}}},
+  dot/.style={circle, draw, fill=white, inner sep=2pt}]
+
+  % ---------- Nodes ----------
+  \node[dot, label={[label distance=2pt]left:$R(s)$}]  (R) at (0,0)   {};
+  \node[dot] (A) at (2,0)   {};
+  \node[dot] (B) at (5.2,0) {};
+  \node[dot] (C) at (7.2,0) {};
+  \node[dot, label={[label distance=2pt]right:$Y(s)$}] (Y) at (9.2,0) {};
+
+  % ---------- Straight branches ----------
+  \draw[mid arrow] (R) -- node[below=2pt] {$1$}   (A);
+  \draw[mid arrow] (A) -- node[below=2pt] {$G_1$} (B);
+  \draw[mid arrow] (B) -- node[below=2pt] {$1$}   (C);
+  \draw[mid arrow] (C) -- node[below=2pt] {$1$}   (Y);
+
+  % ---------- Forward branch G2 (arc above) ----------
+  \draw[mid arrow] (A) .. controls (2.3,1.7) and (6.9,1.7) .. (C)
+        node[pos=0.5, above=2pt] {$G_2$};
+
+  % ---------- Feedback branch (arc below) ----------
+  \draw[mid arrow] (B) .. controls (5.0,-2.0) and (2.2,-2.0) .. (A);
+  \node at (3.6,-2.2) {$-1$};
+
+\end{tikzpicture}
+\end{document}
+```
+
+keep an eye on the two summing part at the right side
+<hr style="margin: 20px 0;">
