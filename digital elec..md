@@ -118,4 +118,121 @@ At `1101` ($13_{10}$): $V_o = -2\left(1 + 0.5 + 0 + 0.125\right) = -3.25\text{ V
 Magnitude of change: $\vert{}\Delta V_o\vert{} = \vert{}-3.25 - (-3.50)\vert{} = 0.25\text{ V} = \boxed{\mathbf{250\text{ mV}}}$
 
 > if $R_f = R/2 \implies \Delta V_o = \frac{V_{ref}}{16}$
----
+<hr style="margin: 20px 0;">
+>ML detection
+
+#rem transmit -- $S \in \{-2, 0, 2\}$ equiprobable -- ($\frac{1}{3}$ each)
+reciever  -- $Y = S + N$
+- midpoint $\{-2, 0, 2\}$ is $-1$ & $1$
+- $S = -2$: error occurs if $N > 1 \implies P(e \mid S=-2) = P(N > 1)$
+- $S = +2$: error occurs if $N < -1 \implies P(e \mid S=+2) = P(N < -1)$
+- $P(N < -1)= P(N > 1)$
+- $S = 0$: error occurs if $|N| > 1 \implies P(e \mid S=0) = P(N > 1) + P(N < -1) = 2P(N > 1)$.
+- total error probability$$\boxed{P_e = \frac{1}{3}\Big[P(N > 1) + 2P(N > 1) + P(N > 1)\Big] = \frac{4}{3}P(N > 1)}$$
+- each component & where it occurs & at last total sum of all $*$ $\frac{1}{3}$
+- ans -- $\boxed{\frac{1}{3}}$
+<hr style="margin: 20px 0;">
+>adc SNR & data rate
+
+$N = 10\text{ bits}$
+$f_s = 1\text{ MHz}$ -- sampling
+$V_{\text{FS}} = 3.3\text{ V}$ -- full scale
+sinusoid at $500\text{ kHz}$ -- input
+
+$\to$ snr
+$$\text{SNR}_{\max} = 6.02N + 1.76\text{ dB}$$
+$$= 6.02(10) + 1.76 = \boxed{61.96\text{ dB}}$$
+$\to$ data bit rate
+$$\text{data rate} = N \times f_s = 10 \times 1\text{ Mbps} = 10\text{ Mbps}$$
+note; the $f_s$ in the data bit is taken as $1$ not as $1\text{Mhz}$ 
+<hr style="margin: 20px 0;">
+>sequential ckt timing
+
+```tikz
+\usepackage{circuitikz}
+\begin{document}
+\begin{circuitikz}[line width=1pt, scale=0.8, transform shape]
+
+  %% ---------- MUX 1 ----------
+  \draw (0,2) -- (1,1.6) -- (1,0.4) -- (0,0) -- cycle;
+  \node[right] at (0,1.5) {$1$};
+  \node[right] at (0,0.5) {$0$};
+  \draw (-0.8,1.5) -- (0,1.5) node[pos=0, left] {$S$};
+  \draw (-0.8,0.5) -- (0,0.5) node[pos=0, left] {$P0$};
+  \draw (0.5,0.2) -- (0.5,-0.6) node[below] {$SEL$};
+
+  %% ---------- FF 1 ----------
+  \draw[line width=1.6pt] (1.8,-0.6) rectangle (3.4,1.4);
+  \draw (1,1) -- (1.8,1);
+  \node[right] at (1.8,1) {$D$};
+  \node[left]  at (3.4,1) {$Q$};
+  \node[left]  at (3.4,-0.2) {$\overline{Q}$};
+  \draw (2.45,-0.6) -- (2.6,-0.35) -- (2.75,-0.6);
+  \draw (2.6,-0.6) -- (2.6,-1.4) node[below] {$CLK$};
+
+  %% ---------- MUX 2 ----------
+  \draw (4.4,2) -- (5.4,1.6) -- (5.4,0.4) -- (4.4,0) -- cycle;
+  \node[right] at (4.4,1.5) {$1$};
+  \node[right] at (4.4,0.5) {$0$};
+  \draw (3.6,0.5) -- (4.4,0.5) node[pos=0, left] {$P1$};
+  \draw (4.9,0.2) -- (4.9,-0.6) node[below] {$SEL$};
+  % Q of FF1 into mux 2 input 1
+  \draw (3.4,1) -- (3.9,1) -- (3.9,1.5) -- (4.4,1.5);
+
+  %% ---------- FF 2 ----------
+  \draw[line width=1.6pt] (6.2,-0.6) rectangle (7.8,1.4);
+  \draw (5.4,1) -- (6.2,1);
+  \node[right] at (6.2,1) {$D$};
+  \node[left]  at (7.8,1) {$Q$};
+  \node[left]  at (7.8,-0.2) {$\overline{Q}$};
+  \draw (7.8,1) -- (8.2,1);
+  \draw (6.85,-0.6) -- (7.0,-0.35) -- (7.15,-0.6);
+  \draw (7.0,-0.6) -- (7.0,-1.4) node[below] {$CLK$};
+
+  %% ---------- XOR ----------
+  \node[xor port, scale=0.8] (X) at (9.6,-1.9) {};
+  \draw (3.4,-0.2) -- (3.9,-0.2) |- (X.in 2);
+  \draw (7.8,-0.2) -- (8.4,-0.2) |- (X.in 1);
+  \draw (X.out) -- ++(0.5,0) node[right] {$Y$};
+
+  %% ---------- TIMING DIAGRAM ----------
+  \begin{scope}[shift={(2.5,-5)}, x=1.5cm, y=1cm]
+    % CLK
+    \draw (-0.5,0) -- (0,0) -- (0,0.6) -- (0.5,0.6) -- (0.5,0) -- (1,0)
+          -- (1,0.6) -- (1.5,0.6) -- (1.5,0) -- (2,0) -- (2,0.6)
+          -- (2.5,0.6) -- (2.5,0) -- (3,0) -- (3,0.6) -- (3.5,0.6)
+          -- (3.5,0) -- (4,0);
+    \node[left] at (-0.55,0.3) {$CLK$};
+
+    % SEL
+    \draw (-0.5,-1) -- (0.77,-1) -- (0.77,-0.4) -- (2.77,-0.4)
+          -- (2.77,-1) -- (4,-1);
+    \node[left] at (-0.55,-0.7) {$SEL$};
+
+    % S
+    \draw (-0.5,-2) -- (1.77,-2) -- (1.77,-1.4) -- (3.77,-1.4)
+          -- (3.77,-2) -- (4,-2);
+    \node[left] at (-0.55,-1.7) {$S$};
+
+    % Dashed sampling lines and labels
+    \foreach \x/\l in {0.5/0, 1.5/1, 2.5/2, 3.5/3} {
+      \draw[dashed] (\x,0.9) -- (\x,-2.6);
+      \node[below] at (\x,-2.6) {$T_{\l}$};
+    }
+  \end{scope}
+
+\end{circuitikz}
+\end{document}
+```
+
+mux 1 selects $P_0 = 0$ when $SEL = 0$, and $S$ when $SEL = 1$
+mux 2 selects $P_1 = 1$ when $SEL = 0$, and $Q_1$ when $SEL = 1$
+xor o/p -- $Y = Q_1 \oplus \overline{Q_2}$
+$\boxed{0010}$
+
+| $\Omega$ | $SEL$ | $S$ | $Q_1$ | $\bar{Q_1}$ | $Q_2$ | $\bar{Q_2}$ | $Y = Q_1 \oplus \overline{Q_2}$ |
+| :------: | :---: | :-: | :---: | :---------: | :---: | :---------: | :-----------------------------: |
+|  $T_0$   |  $0$  | $0$ |  $0$  |     $1$     |  $1$  |     $0$     |               $0$               |
+|  $T_1$   |  $1$  | $0$ |  $0$  |     $1$     |  $1$  |     $0$     |               $0$               |
+|  $T_2$   |  $1$  | $1$ |  $1$  |     $0$     |  $1$  |     $0$     |               $1$               |
+|  $T_3$   |  $0$  | $1$ |  $0$  |     $1$     |  $1$  |     $0$     |               $0$               |
