@@ -231,3 +231,195 @@ $$\boxed{R_2 \approx 0.4 \ k\Omega}$$
 >ideal diode clipper
 
 $V_I$ swept from $-M \to M$
+```tikz
+\usepackage{circuitikz}
+\begin{document}
+\begin{circuitikz}[american, line width=1pt]
+
+  % Bridge nodes
+  \coordinate (T) at (0,2);
+  \coordinate (B) at (0,-2);
+  \coordinate (L) at (-2,0);
+  \coordinate (Rr) at (2,0);
+
+  % Diodes (anode -> cathode along the path)
+  \draw (T) to[D] (Rr);
+  \draw (B) to[D] (Rr);
+  \draw (L) to[D] (T);
+  \draw (L) to[D] (B);
+
+  % Load resistor
+  \draw (L) to[R] (Rr);
+
+  % Junction dots
+  \foreach \p in {T,B,L,Rr} { \fill (\p) circle (2.2pt); }
+
+  % Source terminals and wires
+  \draw (T) -- (-4.5,2) to[short, -o] (-4.5,2);
+  \draw (B) -- (-4.5,-2) to[short, -o] (-4.5,-2);
+  \node[left] at (-4.5,2)  {$+$};
+  \node[left] at (-4.5,-2) {$-$};
+
+  % V_I arrow
+  \draw[latex-latex] (-4.5,1.7) -- (-4.5,-1.7);
+  \node[left] at (-4.5,0) {$V_I$};
+
+  % I_I arrow
+  \draw[-latex] (-3.4,2.4) -- (-2.2,2.4) node[midway, above] {};
+
+  % V_O polarity across R
+  \node at (-0.9,0.45) {$-$};
+  \node at (0.9,0.45)  {$+$};
+  \node at (0,0.5)     {$V_O$};
+
+\end{circuitikz}
+\end{document}
+```
+
+$1 \to$ $V_I > 0$
+according to that diodes will turn on
+$$V_O = +V_I$$
+$$I_I = \frac{V_O}{R} = +\frac{V_I}{R}$$
+$2 \to$ $V_I < 0$
+same on the diff. sides
+$$V_O = V_{R_n} - V_L = V_B - V_T = -V_I$$
+$$I_I = -\frac{V_B - V_T}{R} = -\frac{-V_I}{R} = +\frac{V_I}{R}$$
+ans $\to$
+o/p voltage
+v - shaped graph passing through $(0,0)$, $(-M, M)$, and $(M, M)$
+$$V_O = \vert{}V_I\vert{}$$
+```tikz
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[line width=1pt]
+
+  % Axes
+  \draw[-{Latex}] (-2.3,0) -- (2.5,0) node[right] {$V_I$};
+  \draw[-{Latex}] (0,-0.5) -- (0,2.3) node[above right] {$V_O$};
+
+  % Dashed guides
+  \draw[dashed] (-1.5,1.5) -- (1.5,1.5);
+  \draw[dashed] (-1.5,0) -- (-1.5,1.5);
+  \draw[dashed] ( 1.5,0) -- ( 1.5,1.5);
+
+  % Curve
+  \draw[line width=2pt] (-1.5,1.5) -- (0,0) -- (1.5,1.5);
+
+  % Labels
+  \node[left]  at (0,2)     {$M$};
+  \node[below] at (-1.5,0)    {$-M$};
+  \node[below] at (1.5,0)     {$M$};
+
+\end{tikzpicture}
+\end{document}
+```
+
+i/p current
+```tikz
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[line width=1pt, scale=1.1]
+  % Axes
+  \draw[-{Latex}] (-2.3,0) -- (2.6,0) node[right] {$V_I$};
+  \draw[-{Latex}] (0,-2.0) -- (0,2.3) node[above right] {$I_I$};
+
+  % Dashed guides
+  \draw[dashed, gray] (1.5,0) -- (1.5,1.5) -- (0,1.5);
+  \draw[dashed, gray] (-1.5,0) -- (-1.5,-1.5) -- (0,-1.5);
+
+  % Curve
+  \draw[line width=2pt] (-1.5,-1.5) -- (1.5,1.5);
+
+  % Labels
+  \node[right] at (0,1.5)  {$\frac{M}{R}$};
+  \node[left]  at (0,-1.5) {$-\frac{M}{R}$};
+  \node[below] at (1.5,0)  {$M$};
+  \node[above] at (-1.5,0) {$-M$};
+\end{tikzpicture}
+\end{document}
+```
+
+the bridge rectifier acts purely like a linear resistor $R$ to the input source for both positive and negative voltages. This is a $\boxed{straight line}$ through the origin passing through $\left(-M, -\frac{M}{R}\right)$ and $\left(M, \frac{M}{R}\right)$
+<hr style="margin: 20px 0;">
+>diode conduction time
+
+```tikz
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[line width=1.2pt, >=Latex]
+
+  % Terminals (left)
+  \filldraw[fill=white] (0,2.4) circle (2.2pt);
+  \filldraw[fill=white] (0,0) circle (2.2pt);
+
+  % Open-circuit input voltage arrow & labels
+  \draw[<->] (0,2.1) -- (0,0.3);
+  \node[left] at (-0.15,2.05) {$+$};
+  \node[left] at (-0.15,0.35) {$-$};
+  \node[left] at (-0.2,1.2) {$V_I$};
+
+  % Top wire + Resistor R (zigzag)
+  \draw (0,2.4) -- (1.05,2.4);
+  \draw (1.05,2.4)
+    -- (1.2,2.65)
+    -- (1.35,2.15)
+    -- (1.5,2.65)
+    -- (1.65,2.15)
+    -- (1.8,2.65)
+    -- (1.95,2.15)
+    -- (2.1,2.4);
+  \node[above] at (1.57,2.72) {$\mathrm{R}$};
+  \draw (2.1,2.4) -- (3.2,2.4);
+
+  % Right branch: wire -> Diode (pointing down) -> DC source (5 V)
+  \draw (3.2,2.4) -- (3.2,1.75);
+
+  % Diode (anode at top, cathode bar at bottom)
+  \draw[fill=white] (2.88,1.75) -- (3.52,1.75) -- (3.2,1.25) -- cycle;
+  \draw (2.88,1.25) -- (3.52,1.25);
+  \draw (3.2,1.25) -- (3.2,0.75);
+
+  % 5 V DC source
+  \draw[line width=1.6pt] (2.98,0.75) -- (3.42,0.75); % shorter upper plate
+  \draw[line width=1.2pt] (2.75,0.52) -- (3.65,0.52); % longer lower plate
+  \node[right] at (3.75,0.32) {$5\,\mathrm{V}$};
+
+  % Bottom wire
+  \draw (3.2,0.52) -- (3.2,0) -- (0,0);
+
+\end{tikzpicture}
+\end{document}
+```
+
+ideal diode
+$V_I(t) = 10\sin(100\pi t)\text{ V}$
+$\omega = 100\pi\text{ rad/s}$
+$\theta = \omega \times t$ -- main eq'n
+
+the ideal diode conducts (is forward biased) when the voltage at its anode exceeds the voltage at its cathode $5\text{ V}$ 
+$$V_I(t) > 5\text{ V}$$
+$$10\sin(100\pi t) > 5 \implies \sin(100\pi t) > 0.5$$
+for one period -- $0 \le \theta \le 2\pi$
+$$\sin(\theta) > 0.5$$
+$$\frac{\pi}{6} < \theta < \frac{5\pi}{6}$$
+$$\Delta\theta = \frac{5\pi}{6} - \frac{\pi}{6} = \frac{4\pi}{6} = \frac{2\pi}{3}\text{ rad}$$
+$$\Delta t = \frac{\Delta\theta}{\omega} = \frac{2\pi / 3}{100\pi} = \frac{1}{150}\text{ s}$$
+$$\Delta t \approx \boxed{\mathbf{6.67\text{ ms}}}$$
+<hr style="margin: 20px 0;">
+>diode eq'n
+
+germanium pn junction diode ($\eta = 1$)
+rev. saturation current $I_0 = 10^{-5}\text{ A}$
+forward $I = 0.1\text{ A}$
+$T = 300\text{ K}$
+$k_{\text{B}} = 1.38 \times 10^{-23}\text{ J/K}$
+$e = 1.6 \times 10^{-19}\text{ C}$
+
+thermal voltage
+$$V_T = \frac{k_{\text{B}} T}{e}= 0.025875\text{ V}$$
+ideal diode eq'n
+$$I = I_0 \left( e^{V / (\eta V_T)} - 1 \right)$$
+$$V \approx {\boxed {0.24\text{ V}}}$$
+<hr style="margin: 20px 0;">
