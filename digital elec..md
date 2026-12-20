@@ -236,3 +236,63 @@ $\boxed{0010}$
 |  $T_1$   |  $1$  | $0$ |  $0$  |     $1$     |  $1$  |     $0$     |               $0$               |
 |  $T_2$   |  $1$  | $1$ |  $1$  |     $0$     |  $1$  |     $0$     |               $1$               |
 |  $T_3$   |  $0$  | $1$ |  $0$  |     $1$     |  $1$  |     $0$     |               $0$               |
+<hr style="margin: 20px 0;">
+>max. clock freq.
+
+```tikz
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[line width=1.2pt, >=Latex]
+
+  % Flip-flop 1 (left)
+  \draw[line width=1.8pt] (0,0) rectangle (1.6,2.2);
+  \node[right] at (0.05,1.75) {D};
+  \node[left]  at (1.55,1.75) {Q};
+  \node[left]  at (1.55,0.45) {$\overline{\mathrm{Q}}$};
+  % Clock triangle (FF1)
+  \draw (0.65,0) -- (0.8,0.32) -- (0.95,0);
+
+  % Flip-flop 2 (right)
+  \draw[line width=1.8pt] (2.8,0) rectangle (4.4,2.2);
+  \node[right] at (2.85,1.75) {D};
+  \node[left]  at (4.35,1.75) {Q};
+  \node[left]  at (4.35,0.45) {$\overline{\mathrm{Q}}$};
+  % Clock triangle (FF2)
+  \draw (3.45,0) -- (3.6,0.32) -- (3.75,0);
+
+  % Q1 -> D2 connection
+  \draw (1.6,1.75) -- (2.8,1.75);
+
+  % AND gate (right)
+  \draw[line width=1.8pt] (5.35,1.25) -- (5.35,2.05) -- (5.75,2.05)
+    arc[start angle=90, end angle=-90, radius=0.4] -- (5.35,1.25);
+  % Q2 -> AND top input
+  \draw (4.4,1.75) -- (5.35,1.75);
+  % X -> AND bottom input
+  \draw (4.85,1.45) -- (5.35,1.45);
+  \node[below left] at (5.05,1.45) {$X$};
+
+  % Feedback loop: AND output -> top bus -> D1
+  \draw (6.15,1.65) -- (6.55,1.65) -- (6.55,2.9) -- (-0.8,2.9) -- (-0.8,1.75) -- (0,1.75);
+
+  % Clock bus & connections
+  \draw (-0.8,-0.8) -- (3.6,-0.8) -- (3.6,0);
+  \draw (0.8,-0.8) -- (0.8,0);
+  \fill (0.8,-0.8) circle (2.5pt);
+  \node[below] at (-0.35,-0.8) {$CLK$};
+
+\end{tikzpicture}
+\end{document}
+```
+
+propagation delay -- $t_{\text{pd, and}} = 1\text{ ns}$
+flip flop
+set up time -- $t_{\text{su}} = 2\text{ ns}$
+$t_{\text{hold}} = 0\text{ ns}$
+clock to $Q$ delay -- $t_{\text{cq}} = 2\text{ ns}$
+
+time formula,
+$$T_{\text{clk,min}} = t_{\text{cq}} + t_{\text{comb}} + t_{\text{su}} = 2 + 1 + 2 = 5\text{ ns}$$
+$$f_{\max} = \frac{1}{T_{\text{clk,min}}} = \frac{1}{5\text{ ns}} = \boxed{200\text{ MHz}}$$
+<hr style="margin: 20px 0;">
