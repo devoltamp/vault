@@ -149,3 +149,56 @@ $$g(0.25) = \log_2 3 \approx 1.585\text{ bits}$$
 & $g(\alpha)$ is concave -- it'll decreases away from $0.25$ to $0.5$
 $$g(0.25) > g(0.3) > g(0.4)$$
 <hr style="margin: 20px 0;">
+>expectation of two dice
+
+$X = X_1 + X_2$ -- each outcome of the dice
+each having $\frac{1}{6}$ probability
+$E[x] \to$  expectation
+
+$$E[X_1] = E[X_2] = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3.5$$
+$$E[X] = E[X_1] + E[X_2] = 3.5 + 3.5 = \boxed{\mathbf{7.00}}$$
+<hr style="margin: 20px 0;">
+>least square projection
+
+$$\mathbf{a} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 0 \\ 3\sqrt{2} \end{bmatrix}$$
+$$\mathbf{a}x - \mathbf{b} = \begin{bmatrix} x \\ x \end{bmatrix} - \begin{bmatrix} 0 \\ 3\sqrt{2} \end{bmatrix} = \begin{bmatrix} x \\ x - 3\sqrt{2} \end{bmatrix}$$
+the euclidean norm,
+$$\Vert{}\mathbf{a}x - \mathbf{b}\Vert{}_2 = \sqrt{x^2 + (x - 3\sqrt{2})^2}$$
+minimize the squared norm $f(x) = \Vert{}\mathbf{a}x - \mathbf{b}\Vert{}_2^2$
+take square
+$$f(x)= 2x^2 - 6\sqrt{2}x + 18$$
+$$f'(x) = 4x - 6\sqrt{2} = 0 \implies x = \frac{6\sqrt{2}}{4} = \frac{3\sqrt{2}}{2}$$
+$$f''(x) = 4 > 0$$
+put $x = \frac{3\sqrt{2}}{2}$
+$$f\!\left(\frac{3\sqrt{2}}{2}\right)= \frac{18}{4} + \frac{18}{4} = \frac{36}{4} = 9$$
+& take the square root again
+to get the minimum euclidean norm
+$$\min_x \Vert{}\mathbf{a}x - \mathbf{b}\Vert{}_2 = \sqrt{9} = \boxed{\mathbf{3.00}}$$
+<hr style="margin: 20px 0;">
+>mutual information
+
+joint pmf
+$P(X=0, Y=0) = 0.06$
+$P(X=0, Y=1) = 0.14$
+$P(X=1, Y=0) = 0.24$
+$P(X=1, Y=1) = 0.56$
+
+marginal proba.
+take $x = 0$ for all & sum them together
+$$P(X=0) = 0.06 + 0.14 = 0.20$$
+$$P(X=1) = 0.24 + 0.56 = 0.80$$
+$$P(Y=0) = 0.06 + 0.24 = 0.30$$
+$$P(Y=1) = 0.14 + 0.56 = 0.70$$
+
+independence 
+-- $P(X,Y) = P(X)P(Y)$ -- for all $(x,y)$, $X$ and $Y$
+$$P(X=0)P(Y=0) = 0.20 \times 0.30 = 0.06$$
+$$P(X=0)P(Y=1) = 0.20 \times 0.70 = 0.14$$
+$$P(X=1)P(Y=0) = 0.80 \times 0.30 = 0.24$$
+$$P(X=1)P(Y=1) = 0.80 \times 0.70 = 0.56$$
+
+mutual info.
+$$I(X;Y) = \sum_{x \in \{0,1\}} \sum_{y \in \{0,1\}} P(x,y)\log\!\left(\frac{P(x,y)}{P(x)P(y)}\right)$$
+$$= \sum_{x,y} P(x,y)\log(1) = \boxed{\mathbf{0.00}}$$
+being obvious -- 0 or 1
+<hr style="margin: 20px 0;">
