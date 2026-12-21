@@ -315,3 +315,14 @@ bounded i/p $\iff$ $x_{1, \ 2, \ 3}$ being unbounded
 
 keep an eye on the two summing part at the right side
 <hr style="margin: 20px 0;">
+>bode magnitude plot
+
+**1 decade** corresponds to a frequency ratio of $10$
+**1 octave** corresponds to a frequency ratio of $2$
+
+gotta convert db/decade $\to$ db/octave
+$$[-]\text{ dB/decade} \times \log_{10}(2)$$
+$$40\text{ dB/decade} \times \log_{10}(2) \approx 12\text{ dB/octave}$$
+ans -- $\boxed{12\text{ dB/octave}}$
+<hr style="margin: 20px 0;">
+q -- 13
