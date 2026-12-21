@@ -202,3 +202,13 @@ $$I(X;Y) = \sum_{x \in \{0,1\}} \sum_{y \in \{0,1\}} P(x,y)\log\!\left(\frac{P(x
 $$= \sum_{x,y} P(x,y)\log(1) = \boxed{\mathbf{0.00}}$$
 being obvious -- 0 or 1
 <hr style="margin: 20px 0;">
+>complementary f'n
+
+$$y(t) = (At + B)e^{-2t}$$
+the form $(At + B)e^{rt}$ indicates a **repeated real root** at $r = -2$ (with multiplicity 2)
+$$(r - (-2))^2 = 0$$
+$$(r + 2)^2 = 0$$
+$$r^2 + 4r + 4 = 0$$
+$$\Downarrow$$
+$$\frac{\mathrm{d}^2 y}{\mathrm{d}t^2} + 4\frac{\mathrm{d}y}{\mathrm{d}t} + 4y = f(t)$$
+<hr style="margin: 20px 0;">
