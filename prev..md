@@ -8,7 +8,7 @@ https://drive.google.com/file/d/1wA3TL0e9kOxGEDV_rv76Fg0tcmRqJC1H/view?usp=shari
 #### rem. topics
 ---
 - [ ] kmap
-- [ ] 
+- [ ] root locus
 #### tips
 ---
 - in paragraph forming read & make the seq. first -- then check the options
