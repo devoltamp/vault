@@ -111,3 +111,43 @@ $$\begin{aligned} r_1 &= [1, 0, 0, 1, 0, 1] \\ \oplus\ r_2 &= [0, 1, 0, 0, 1, 1]
 
 > last column $\boxed 3$ is the smallest no.
 ---
+>nyquist condition
+
+conditions for ISI
+intersymbol interference
+
+sample received signal $\to$ $t = mT$
+$$z(mT) = \sum_{n} b[n] x\big((m-n)T\big)$$
+$$= b[m]x(0) + \sum_{n \neq m} b[n] x\big((m-n)T\big)$$
+sep. the first part
+$x(0) = 1$
+overall sys. responce must satisfy this
+$$x(kT) = \begin{cases} 1, & k = 0 \\ 0, & k \neq 0 \end{cases}$$
+$$x(kT) = \delta[k]$$
+
+$\to$ sampling $x(t)$ using an impulse train
+periodic impulse train with a period $T$
+$$\sum_{k=-\infty}^{\infty} \delta(t - kT)$$
+multiply $x(t)$
+the sampling eq'n
+$$x_s(t) = x(t) \sum_{k=-\infty}^{\infty} \delta(t - kT)$$
+$$= \sum_{k=-\infty}^{\infty} x(kT)\,\delta(t - kT)$$
+$x(t)$ is taken inside somehow
+$\delta(t - kT)$
+$t = kT$
+$\delta(t - t)$
+$\delta(0) = 1$
+$$x(kT) = \delta[k]$$
+that's why
+$$x_s(t) = \delta(t)$$
+$\Huge\textbf{?}$
+main step
+take fourier transform
+$$x_s(t) = x(t) \sum_k \delta(t - kT)$$
+$$X_s(f) = \frac{1}{T} \sum_{m=-\infty}^{\infty} X\left(f + \frac{m}{T}\right)$$
+the Fourier transform of $\delta(t)$ is $1$
+
+equating both the sides
+$$\frac{1}{T} \sum_{m=-\infty}^{\infty} X\left(f + \frac{m}{T}\right) = 1$$
+$$\sum_{m=-\infty}^{\infty} X\left(f + \frac{m}{T}\right) = \boxed{T}$$
+<hr style="margin: 20px 0;">
