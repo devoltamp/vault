@@ -325,4 +325,39 @@ $$[-]\text{ dB/decade} \times \log_{10}(2)$$
 $$40\text{ dB/decade} \times \log_{10}(2) \approx 12\text{ dB/octave}$$
 ans -- $\boxed{12\text{ dB/octave}}$
 <hr style="margin: 20px 0;">
-q -- 13
+>final value theorem
+
+```tikz
+\begin{document}
+\begin{tikzpicture}[>=stealth, thick, scale=1.2, transform shape]
+  % Summing junction and block
+  \node[draw, circle, minimum size=0.6cm, inner sep=0pt] (sum) at (2.5,0) {$+$};
+  \node[draw, rectangle, minimum width=2.6cm, minimum height=1.3cm] (G) at (5.6,0) {$G(s)$};
+
+  % Forward path
+  \draw[->] (0,0) -- node[above, pos=0.3] {$R(s)$} node[above, pos=0.9] {$+$} (sum);
+  \draw[->] (sum) -- node[above] {$E(s)$} (G);
+  \draw[->] (G) -- node[above, pos=0.65] {$Y(s)$} (9.4,0);
+
+  % Feedback path
+  \draw[->] (8.4,0) -- (8.4,-1.6) -- (2.5,-1.6) -- node[left, pos=0.75] {$-$} (sum);
+\end{tikzpicture}
+\end{document}
+```
+
+unity feedback
+$$R(s) = \frac{1}{s}$$
+error laplace
+$$E(s) = \frac{R(s)}{1 + G(s)} = \frac{1}{s\left(1 + \frac{6}{s(s+1)(s+2)}\right)}$$
+final value theorem
+$$\lim_{s \to 0} sE(s) = 0$$
+valid only when all poles of $E(s)$ $\implies$ $1 + G(s)$ lies in the left half plane
+in $s$ domain
+$$1 + G(s) = 0 \implies s(s+1)(s+2) + 6 = 0$$
+$$s^3 + 3s^2 + 2s + 6 = 0$$
+$$(s^2 + 2)(s + 3) = 0$$
+$$s = -3$$
+$$s = \pm j\sqrt{2}$$
+its response contains a sustained sinusoidal component at $\omega = \sqrt{2}\text{ rad/s}$
+so $e(t)$ oscillates indefinitely and $\lim_{t \to \infty} e(t)$ does $\boxed{not}$ exist
+<hr style="margin: 20px 0;">
